@@ -1,38 +1,61 @@
-EX-02  ORM Web Application
-AIM
+# Ex02 Django ORM Web Application
+## Date: 09-10-2026
 
-To develop a Django Application to store and retrieve data from a Course Registration Database using ORM.
+## AIM
+To develop a Django Application to store and retrieve data from a Vehicle Service Database platform using Object Relational Mapping(ORM).
 
-DESIGN STEPS
 
-STEP 1:
+
+## DESIGN STEPS
+
+### STEP 1:
 Clone the problem from GitHub
 
-STEP 2:
+### STEP 2:
 Create a new app in Django project
 
-STEP 3:
+### STEP 3:
 Enter the code for admin.py and models.py
 
-STEP 4:
+### STEP 4:
 Detect changes and create migration files that describe how to modify the database schema
 
-STEP 5:
+### STEP 5:
 Execute the migration files and update the database schema to match your Django models
 
-STEP 6:
+### STEP 6:
 Create a superuser with full access rights to all models and data through the admin interface.
 
-STEP 7:
+### STEP 7:
 Apply the migration files of the created app to the database
 
-STEP 8:
+### STEP 8:
 Execute Django admin using localhost and create details for 10 entries
 
-PROGRAM:
+## PROGRAM
+```
+models.py
+from django.db import models
+from django.contrib import admin
+class User(models.Model):
+    Mobilenumber=models.IntegerField(primary_key=True)
+    Name=models.CharField(max_length=15)
+    Address=models.TextField()
+    Productdetails=models.TextField()
+    offer_code=models.CharField()
+class UserAdmin(admin.ModelAdmin):
+    list_display=["Mobilenumber","Name","Address","Productdetails","offer_code",]
 
-OUTPUT:
+admin.py
+from django.contrib import admin
+from .models import User,UserAdmin
+admin.site.register(User,UserAdmin)
+```
 
-RESULT
 
-Thus, the program for creating a Course Registration Database  using ORM has been executed successfully.
+## OUTPUT
+<img width="787" height="326" alt="image" src="https://github.com/user-attachments/assets/f4aad058-63e1-4f07-8a1b-806c9c47bfe3" />
+
+
+## RESULT
+Thus the program for creating Online Food Delivery Database using ORM hass been executed successfully
